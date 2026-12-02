@@ -38,6 +38,22 @@ class TestAIClient:
         assert fresh_ai_client.selected_model == "google/gemini-2.5-flash-image"
 
     # noinspection PyUnusedLocal
+    @pytest.mark.parametrize("value", ["", "   "])
+    def test_initialisation_with_empty_api_key(self, portal, fresh_ai_client, value):
+        # setup
+        api.portal.set_registry_record(
+            "interaktiv.aiclient.openrouter_model", "google/gemini-2.5-flash-image"
+        )
+        api.portal.set_registry_record("interaktiv.aiclient.openrouter_api_key", value)
+
+        # do it
+        with pytest.raises(AIClientInitializationError):
+            fresh_ai_client.reload()
+
+        # post condition
+        assert fresh_ai_client._client is None
+
+    # noinspection PyUnusedLocal
     def test_call_without_configuration(self, portal, fresh_ai_client):
         # do it
         with pytest.raises(AIClientInitializationError):
