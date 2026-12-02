@@ -163,7 +163,8 @@ class AIClient:
         except KeyError:
             value = None
 
-        if value is None:
+        # an emptied field in the control panel counts as not configured
+        if value is None or (isinstance(value, str) and not value.strip()):
             raise AIClientInitializationError(
                 f"{_('Failed to initialise AI Client.')} {missing_msg}"
             )

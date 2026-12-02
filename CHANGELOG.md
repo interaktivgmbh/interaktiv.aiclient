@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 3.0.1 (2026-12-02)
+
+
+### Bug fixes:
+
+- An empty API URL, API key or model in the control panel counts as not configured and raises `AIClientInitializationError`, like a missing value. @redram404
+
 ## 3.0.0 (2026-10-07)
 
 
